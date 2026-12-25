@@ -1,0 +1,41 @@
+github:
+  # Register a GitHub App with Device Flow enabled and paste its Client ID here
+  # (or set the GITHUB_APP_CLIENT_ID environment variable).
+  client_id: "Iv23li1B9xAeqItRUW8Q"
+  api_base_url: "https://api.github.com"
+  web_base_url: "https://github.com"
+  # Leave empty ("") for a GitHub App (permissions come from the App's settings).
+  # Set to "repo read:org" when using a GitHub OAuth App with Device Flow enabled.
+  scope: ""
+  # Minimum necessary repository permissions configured on the GitHub App:
+  permissions:
+    metadata: "read"
+    contents: "read"
+  # Secure token storage: "keyring" (OS keychain) or "none" (in-memory only)
+  token_storage: "keyring"
+  request_timeout_seconds: 20
+  max_retries: 3
+
+discovery:
+  exclude_archived: true
+  exclude_forks: true
+  include_private: true
+
+scanner:
+  max_python_files_per_repo: 200
+  ignore_dirs:
+    - ".git"
+    - ".venv"
+    - "venv"
+    - "node_modules"
+    - "__pycache__"
+    - "build"
+    - "dist"
+
+reporting:
+  output_dir: "output"
+  excel_filename: "python_package_inventory.xlsx"
+  csv_filename: "python_package_inventory.csv"
+
+logging:
+  level: "INFO"
